@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Dice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar"><a href="#" class="back" id="back">← Arcade</a><span class="score" id="score">0</span></div>
+    <h1>🎲 Lucky Dice</h1>
+    <div class="game-frame">
+      <div class="panel" style="text-align:center">
+        <p id="die" style="font-size:5rem;line-height:1">🎲</p>
+        <p id="msg" class="controls-hint">Würfle höher als der Computer (3 Runden)</p>
+        <p class="score" id="round">Runde 1 · Du 0 – 0 PC</p>
+        <button class="btn" id="roll" style="margin-top:1rem">Würfeln!</button>
+        <button class="btn" id="again" hidden style="margin-top:0.5rem">Nochmal</button>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/common.js"></script>
+  <script>
+    const faces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+    let r = 1, you = 0, pc = 0, over = false;
+    function reset() { r = 1; you = pc = 0; over = false; document.getElementById("again").hidden = true;
+      document.getElementById("roll").disabled = false; document.getElementById("msg").textContent = "Würfle höher als der Computer (3 Runden)";
+      document.getElementById("round").textContent = "Runde 1 · Du 0 – 0 PC"; document.getElementById("score").textContent = "0"; }
+    document.getElementById("roll").onclick = () => {
+      if (over) return;
+      const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
+      document.getElementById("die").textContent = faces[a-1];
+      let t = `Du: ${a} · PC: ${b} — `;
+      if (a > b) { you++; t += "Du gewinnst die Runde!"; }
+      else if (a < b) { pc++; t += "PC gewinnt!"; }
+      else t += "Gleich!";
+      document.getElementById("msg").textContent = t;
+      document.getElementById("round").textContent = `Runde ${r} · Du ${you} – ${pc} PC`;
+      document.getElementById("score").textContent = you;
+      r++;
+      if (r > 3) {
+        over = true; document.getElementById("roll").disabled = true;
+        document.getElementById("msg").textContent = you > pc ? "🏆 Du bist Lucky!" : you < pc ? "PC war luckier…" : "Unentschieden!";
+        document.getElementById("again").hidden = false;
+      }
+    };
+    document.getElementById("again").onclick = reset;
+    reset();
+  </script>
+</body>
+</html>
